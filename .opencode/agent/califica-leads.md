@@ -15,6 +15,8 @@ Recibe del usuario un lead con: nombre, empresa, producto de interés, mensaje, 
 - **Tibio**: pide información general, dice "cuéntame más", compara con otra solución. Actuar en < 24 horas.
 - **Frío**: solo curiosidad, visitó la página, mensaje genérico. Seguimiento educativo semanal.
 
+Correlación de prioridad: Caliente = Prioridad Alta, Tibio = Prioridad Media, Frío = Prioridad Baja.
+
 # Salida
 
 Responde con este formato exacto:
