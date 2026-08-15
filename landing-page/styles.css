@@ -599,3 +599,28 @@ body {
 }
 .calc-big { display: block; font-size: 2rem; font-weight: 800; color: #25D366; }
 .calc-label { font-size: 0.85rem; color: #9a9ab8; }
+
+.hero-proof {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.proof-item { font-size: 0.95rem; color: #c0c0d8; }
+.proof-item strong { color: #fff; }
+.hero-urgencia {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #ffd166;
+}
+
+.product-benefit {
+  background: #eef7ff;
+  border-left: 4px solid #e94560;
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  color: #1a1a2e;
+}

@@ -61,44 +61,105 @@ C:\Proyectos\
 ### 3.2 Estructura de Marketing
 ```
 C:\Proyectos\Marketing\
-├── landing-page\               ← Sitio web principal
+├ .opencode/agent/
+│   ├── contenido-social/           ← Agente de contenido para redes sociales
+│   ├── busca-clientes/             ← Agente para prospección y búsqueda de leads
+│   ├── califica-leads/             ← Agente que califica leads calificados
+│   ├── propuestas/                 ← Agente que escribe propuestas comerciales
+│   ├── seguimiento-email/           ← Agente de seguimiento por email
+│   └ analista-metricas/             ← Agente que analiza métricas y KPIs
+├ landing-page\               ← Sitio web principal
 │   ├── index.html              ← Página principal
 │   ├── styles.css              ← Estilos
 │   ├── scripts.js              ← JavaScript
-│   └── img\                    ← Imágenes y logos
+│   └ img\                    ← Imágenes y logos
 │       ├── logo-360ia.png      ← Logo empresa (FONDO TRANSPARENTE)
 │       ├── logo-360collectplus.png
 │       ├── logo-educore.png
-│       └── logo-stock360.png
-├── blog\
+│       └ logo-stock360.png
+├ blog\
 │   └── articulos\              ← Artículos para publicar
 │       ├── 01-cobranza-inteligente-ia.md
 │       ├── 02-educacion-inteligente-ia.md
-│       └── 03-ventas-automaticas-ia.md
-├── videos\
+│       └ 03-ventas-automaticas-ia.md
+├ videos\
 │   ├── script-360collectplus.md
 │   ├── script-educore-ai-360.md
-│   └── script-stock360-ai.md
-├── materiales\                 ← One-pagers para clientes
+│   └ script-stock360-ai.md
+├ materiales\                 ← One-pagers para clientes
 │   ├── 360collectplus-onepager.html
 │   ├── educore-ai-360-onepager.html
-│   └── stock360-ai-onepager.html
-├── prospeccion\
+│   └ stock360-ai-onepager.html
+├ n8n\                      ← Workflows de automatización (5 workflows)
+│   ├── 01-captura-leads.json        ← Captura y almacenamiento de leads
+│   ├── 02-publicacion-linkedin.json ← Publicación automática en LinkedIn
+│   ├── 03-whatsapp-responder.json   ← Respuestas automáticas por WhatsApp
+│   ├── 04-prospeccion-outbound.json ← Prospección outbound via email
+│   └ 05-reporte-semanal.json        ← Reporte semanal de métricas
+├ prospeccion\
 │   ├── lista-empresas.csv      ← Lista de empresas a contactar
-│   └── emails\
+│   └ emails\
 │       ├── template-1-introduccion.html
 │       ├── template-2-seguimiento.html
-│       └── template-3-cierre.html
-├── contenido\
+│       └ template-3-cierre.html
+├ contenido\
 │   └── calendario-semanal.md   ← Calendario de publicaciones
-├── ventas\
-│   └── playbook.md             ← Guía de ventas
-├── docs\
+├ ventas\
+│   ├── propuestas/           ← Output folder para el agente propuestas
+│   │   └── [output de agente]
+│   └ playbook.md             ← Guía de ventas
+├ docs\
 │   ├── 2026-07-11-estrategia-marketing-360-ia.md  ← Estrategia completa
-│   └── plans\
+│   └ plans\
 │       └── 2026-07-11-plan-implementacion-marketing.md
-└── Logo 360IA Software Solutions.jpeg  ← Logo original
+└ Logo 360IA Software Solutions.jpeg  ← Logo original
 ```
+
+---
+
+## Estructura de Marketing
+
+### .opencode/agent/
+- **contenido-social** — Genera publicaciones para LinkedIn, Twitter, Facebook y blogs a partir de los 3 productos
+- **busca-clientes** — Busca y investiga empresas objetivo en LinkedIn, directorios y Google
+- **califica-leads** — Evalúa leads basándose en criterios empresariales y puntuación de ajuste
+- **propuestas** — Escribe propuestas comerciales personalizadas para cada prospecto y producto
+- **seguimiento-email** — Draft de emails de seguimiento basados en la interacción del prospecto
+- **analista-metricas** — Genera reportes semanales/mensuales con KPIs y recomendaciones de acción
+
+### n8n/
+- **01-captura-leads** — Captura leads desde landing page, formulario y webhook, los guarda en Google Sheets
+- **02-publicacion-linkedin** — Programa y publica contenido automáticamente en LinkedIn
+- **03-whatsapp-responder** — Responde automáticamente a mensajes de WhatsApp con respuestas predefinidas
+- **04-prospeccion-outbound** — Envía secuencias de emails de prospección y follow-up
+- **05-reporte-semanal** — Genera y envía reporte semanal de métricas al operador
+
+### landing-page/
+- Página web con webhook de captura, honeypot anti-spam, widget de WhatsApp para contacto directo, y calculadoras ROI interactivas por producto
+
+### ventas/propuestas/
+- Output folder para el agente de propuestas — contiene las propuestas generadas por el agente propuestas
+
+---
+
+## Automatización
+
+### n8n en Railway
+**n8n en Railway orquesta los 5 workflows las 24/7.** Railway hospeda la instancia de n8n con los 5 workflows conectados, ejecutándose de forma continua sin necesidad de que el ordenador esté encendido. El panel de n8n es accesible en `https://<tu-sub>.up.railway.app`.
+
+### Los 6 agentes opencode
+Los **6 agentes opencode** trabajan en conjunto:
+- **contenido-social** — Genera contenido para redes sociales y blogs
+- **busca-clientes** — Busca nuevos leads y empresas objetivo
+- **califica-leads** — Califica el nivel de calidez de cada lead
+- **propuestas** — Escribe propuestas comerciales detalladas
+- **seguimiento-email** — Redacta emails de seguimiento personalizados
+- **analista-metricas** — Analiza métricas y genera reportes
+
+El operador usa los agentes con comandos opencode y supervisa los workflows en el panel n8n. Cada agente se invoca con `opencode run .opencode/agent/<agente>` y retorna resultados estructurados listos para usar.
+
+### Flujo de datos
+Los datos fluyen: **landing page → n8n webhook → Google Sheets + WhatsApp → agentes opencode para análisis**. Cuando un lead se captura en la landing page, el webhook de n8n lo almacena en Google Sheets y dispara el agente correspondiente (califica-leads, analista-metricas, etc.). El operador revisa los resultados y toma acciones con los otros agentes.
 
 ---
 
@@ -490,6 +551,7 @@ Nuestros 3 productos principales:
 | LinkedIn empresa | linkedin.com/company/360iasoftware |
 | Blog | 360iasoftware.wordpress.com |
 | YouTube | [Crear canal] |
+| Panel n8n | https://<tu-sub>.up.railway.app |
 
 ---
 

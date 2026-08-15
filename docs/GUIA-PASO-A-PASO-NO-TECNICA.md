@@ -726,6 +726,85 @@ Si necesitas ayuda con algo técnico, tienes estas opciones:
 
 ---
 
+---
+
+# PARTE 14: USAR LOS AGENTES DE MARKETING
+
+## ¿Qué son los agentes de marketing?
+Los agentes de marketing son herramientas automatizadas que ayudan con diferentes aspectos de tu estrategia de marketing. Puedes invocarlos usando comandos opencode desde tu terminal.
+
+### Cómo invocar cada agente
+
+Para invocar un agente, abre tu terminal y escribe:
+
+```bash
+opencode run .opencode/agent/<nombre-del-agente>
+```
+
+Los 6 agentes disponibles son:
+
+1. **contenido-social** — Genera publicaciones para redes sociales
+   - **Comando:** `opencode run .opencode/agent/contenido-social`
+   - **Qué retorna:** Un documento Markdown con varias opciones de publicación para LinkedIn, Twitter y Facebook, incluyendo el texto, hashtags sugeridos y horarios recomendados. Cada publicación está diseñada para uno de los 3 productos (360CollectPlus, EduCore AI 360, Stock360 AI).
+
+2. **busca-clientes** — Busca empresas objetivo
+   - **Comando:** `opencode run .opencode/agent/busca-clientes`
+   - **Qué retorna:** Una lista de empresas en formato CSV o JSON con nombre, contacto, email, teléfono, industria y tamaño, segmentada por producto (financieras para 360CollectPlus, educativas para EduCore AI 360, retail para Stock360 AI).
+
+3. **califica-leads** — Evalúa leads calificados
+   - **Comando:** `opencode run .opencode/agent/califica-leads`
+   - **Qué retorna:** Un reporte con el score de calificación de cada lead (Alto, Medio, Bajo) y las razones, basándose en tamaño de empresa, industria, presupuesto y necesidad identificada. También sugiere las siguientes acciones para cada lead.
+
+4. **propuestas** — Escribe propuestas comerciales
+   - **Comando:** `opencode run .opencode/agent/propuestas`
+   - **Qué retorna:** Una propuesta comercial completa en formato Markdown o PDF, personalizada para el prospecto específico, incluyendo: problema identificado, solución con los 3 productos, beneficios/ROI, inversión sugerida y próximos pasos. El agente utiliza la información del lead calificado para personalizar el contenido.
+
+5. **seguimiento-email** — Redacta emails de seguimiento
+   - **Comando:** `opencode run .opencode/agent/seguimiento-email`
+   - **Qué retorna:** Una secuencia de emails de seguimiento (3 emails) en formato lista, con el email de introducción, seguimiento #1 (después de 4 días) y seguimiento #2 (después de 8 días), personalizados con el nombre del contacto y la empresa. Incluye sugerencias de cuándo enviar cada uno.
+
+6. **analista-metricas** — Analiza métricas y KPIs
+   - **Comando:** `opencode run .opencode/agent/analista-metricas`
+   - **Qué retorna:** Un reporte semanal de métricas en formato tabla, incluyendo: visitas web, seguidores nuevos en LinkedIn, emails enviados, respuestas recibidas, demos realizadas, propuestas enviadas y clientes cerrados. También incluye comparación con metas y recomendaciones de acción para la semana siguiente.
+
+### Cómo ver el panel n8n
+
+1. Asegúrate de que n8n esté corriendo en Railway
+2. Abre tu navegador web
+3. Ve a: `https://<tu-sub>.up.railway.app`
+4. Inicia sesión con tus credenciales (usuario: operador, contraseña: la que configuraste)
+5. Verás los 5 workflows activos:
+   - 01-captura-leads
+   - 02-publicacion-linkedin
+   - 03-whatsapp-responder
+   - 04-prospeccion-outbound
+   - 05-reporte-semanal
+6. Puedes hacer clic en cada workflow para ver ejecuciones recientes, errores y estadísticas
+
+### Cómo verificar las Google Sheets
+
+1. Ve a: `sheets.google.com`
+2. Busca la hoja: **Dashboard Marketing - 360 IA**
+3. Verifica estas pestañas:
+   - **Métricas Web:** Visitas, fuentes, conversión
+   - **Emails Enviados:** Total, respuestas, tasa de apertura
+   - **Demos:** Agendadas, realizadas, convertidas
+   - **Ventas:** Propuestas enviadas, clientes cerrados, revenue
+4. Cada viernes, actualiza los valores con los datos más recientes
+5. Si los datos no se actualizan, verifica que los webhooks de n8n estén conectados correctamente
+
+### Solución de problemas básica
+
+| Problema | Solución |
+|----------|----------|
+| "El agente no responde" | Verifica que opencode esté instalado y que el archivo `.opencode/agent/<nombre>.js` o `.py` exista. Reinicia la terminal. |
+| "Error de conexión con n8n" | Verifica que la URL del panel n8n sea correcta y que Railway esté activo. Revisa que los webhooks estén configurados en la landing page. |
+| "Los leads no van a Google Sheets" | En n8n, verifica el workflow "01-captura-leads". Revisar la conexión con Google Sheets y los permisos de la API. | 
+| "No sé qué comando usar" | Revisa esta Parte 14. Cada agente tiene su comando específico arriba. |
+| "Los datos en Google Sheets están obsoletos" | Ejecuta manualmente el workflow "05-reporte-semanal" en el panel n8n, o ejecuta `opencode run .opencode/agent/analista-metricas` para generar un nuevo reporte. |
+
+---
+
 **RECUERDA:** No tienes que hacer todo solo. Si algo no funciona, pedir ayuda. Lo importante es avanzar, no hacerlo perfecto.
 
 **¡ÉXITOS!**
