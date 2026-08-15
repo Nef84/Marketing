@@ -150,8 +150,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var alumnos = parseInt(calcAlumnos.value, 10);
     document.getElementById('calcAlumnosVal').textContent = alumnos.toLocaleString('en-US');
-    // 35% de retención de ~$35 USD matrícula mensual promedio por alumno
-    document.getElementById('calcEducacionResult').textContent = '+' + formatMoney(Math.round(alumnos * 0.35 * 35));
+    // 35% de retención de ~$35 USD matrícula mensual × 12 meses = anual
+    document.getElementById('calcEducacionResult').textContent = '+' + formatMoney(Math.round(alumnos * 0.35 * 35 * 12));
 
     var ventas = parseInt(calcVentas.value, 10);
     document.getElementById('calcVentasVal').textContent = formatMoney(ventas);
