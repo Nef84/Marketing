@@ -1,5 +1,13 @@
 document.addEventListener('DOMContentLoaded', function () {
 
+  // Inject real WhatsApp number from SITE_CONFIG into floating widget
+  if (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.whatsappNumber) {
+    var wa = document.getElementById('whatsappFloat');
+    if (wa) {
+      wa.setAttribute('href', 'https://wa.me/' + SITE_CONFIG.whatsappNumber + '?text=' + encodeURIComponent(SITE_CONFIG.whatsappMessage));
+    }
+  }
+
   // Smooth scrolling for navigation links
   document.querySelectorAll('.nav-links a').forEach(function (link) {
     link.addEventListener('click', function (e) {

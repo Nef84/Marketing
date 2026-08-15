@@ -502,3 +502,56 @@ body {
     font-size: 2rem;
   }
 }
+
+/* WhatsApp floating widget */
+.whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #25D366;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+  z-index: 1000;
+  transition: transform 0.2s ease;
+}
+.whatsapp-float:hover {
+  transform: scale(1.05);
+  background: #1ebe57;
+}
+@media (max-width: 768px) {
+  .whatsapp-float span { display: none; }
+  .whatsapp-float { padding: 14px; }
+}
+
+/* Thank-you block (also used by Task 5 mostrarExito/mostrarError) */
+.gracias {
+  text-align: center;
+  padding: 2rem;
+  border: 2px solid #25D366;
+  border-radius: 12px;
+  background: #f0fff4;
+}
+.gracias h3 { color: #1a1a2e; margin-bottom: 0.5rem; }
+.gracias p { margin: 0.4rem 0; }
+.gracias .btn { margin-top: 1rem; }
+.gracias-error {
+  border-color: #e94560;
+  background: #fff5f6;
+}
+
+/* Honeypot: hidden from humans, visible to bots */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
