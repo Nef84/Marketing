@@ -58,19 +58,18 @@ document.addEventListener('DOMContentLoaded', function () {
     if (webhookUrl && webhookUrl.indexOf('TU-SUBDOMINIO') === -1) {
       fetch(webhookUrl, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'X-Source': 'landing-page-360ia' },
         body: JSON.stringify(formData)
       })
         .then(function (response) {
           if (!response.ok) { throw new Error('Webhook error'); }
-          mostrarGracias(formData);
+          mostrarExito(formData);
         })
         .catch(function () {
-          // Si falla la nube, al menos enviamos por mailto y mostramos mensaje
-          window.location.href = 'mailto:contacto@360iasoftware.com?subject=' +
+          var mailtoHref = 'mailto:contacto@360iasoftware.com?subject=' +
             encodeURIComponent('Lead: ' + formData.producto + ' - ' + formData.empresa) +
             '&body=' + encodeURIComponent(JSON.stringify(formData, null, 2));
-          mostrarGracias(formData);
+          mostrarError(formData, mailtoHref);
         })
         .finally(function () {
           submitBtn.disabled = false;
@@ -85,18 +84,40 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  function mostrarGracias(formData) {
+  function mostrarExito(formData) {
     var form = document.getElementById('contactForm');
     var wrapper = form.parentElement;
     form.style.display = 'none';
     var gracias = document.createElement('div');
     gracias.className = 'gracias';
+    gracias.setAttribute('role', 'alert');
+    gracias.setAttribute('aria-live', 'polite');
+    gracias.setAttribute('tabindex', '-1');
     gracias.innerHTML = '<h3>¡Gracias, ' + formData.nombre + '!</h3>' +
       '<p>Recibimos tu interés en <strong>' + formData.producto + '</strong>.</p>' +
       '<p>Un especialista te contactará en menos de <strong>24 horas</strong>.</p>' +
-      '<a href="https://wa.me/' + (typeof SITE_CONFIG !== 'undefined' ? SITE_CONFIG.whatsappNumber : '5210000000000') + '" class="btn btn-primary">¿Hablamos ya? Escríbenos por WhatsApp</a>';
+      '<a href="https://wa.me/' + SITE_CONFIG.whatsappNumber + '?text=' + encodeURIComponent(SITE_CONFIG.whatsappMessage) + '" class="btn btn-primary">¿Hablamos ya? Escríbenos por WhatsApp</a>';
     wrapper.appendChild(gracias);
+    gracias.focus();
     gracias.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function mostrarError(formData, mailtoHref) {
+    var form = document.getElementById('contactForm');
+    var wrapper = form.parentElement;
+    form.style.display = 'none';
+    var error = document.createElement('div');
+    error.className = 'gracias gracias-error';
+    error.setAttribute('role', 'alert');
+    error.setAttribute('aria-live', 'assertive');
+    error.setAttribute('tabindex', '-1');
+    error.innerHTML = '<h3>No pudimos enviar tu mensaje</h3>' +
+      '<p>Por favor contáctanos directamente por una de estas opciones:</p>' +
+      '<p><a href="' + mailtoHref + '" class="btn">Enviar por tu correo</a></p>' +
+      '<p><a href="https://wa.me/' + SITE_CONFIG.whatsappNumber + '?text=' + encodeURIComponent(SITE_CONFIG.whatsappMessage) + '" class="btn btn-primary">Escribir por WhatsApp</a></p>';
+    wrapper.appendChild(error);
+    error.focus();
+    error.scrollIntoView({ behavior: 'smooth' });
   }
 
 });
