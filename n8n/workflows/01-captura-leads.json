@@ -1,0 +1,85 @@
+{
+  "name": "01 - Captura de Leads",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-captura",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-lead",
+      "name": "Lead Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const lead = $input.first().json;\nif (!lead.nombre || !lead.email || !lead.producto) {\n  return [{ json: { error: 'Datos incompletos' }, status: 400 }];\n}\n// Normalizar datos\nreturn [{ json: {\n  ...lead,\n  estado: 'Nuevo',\n  fecha_captura: new Date().toISOString()\n} }];"
+      },
+      "id": "normalize",
+      "name": "Normalizar Lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "sheetId": "={{ $env.GOOGLE_SHEETS_ID }}",
+        "sheetName": "Leads",
+        "operation": "append",
+        "options": {}
+      },
+      "id": "sheets",
+      "name": "Guardar en Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.EVOLUTION_API_URL }}/message/sendText/{{ $env.EVOLUTION_INSTANCE }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "apikey", "value": "={{ $env.EVOLUTION_API_KEY }}" }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            { "name": "number", "value": "{{ $env.NOTIFY_WHATSAPP }}" },
+            { "name": "text", "value": "={{ 'NUEVO LEAD: ' + $json.producto + '\\nEmpresa: ' + $json.empresa + '\\nContacto: ' + $json.nombre + ' (' + $json.email + ')\\nMensaje: ' + $json.mensaje }}" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "notify",
+      "name": "Notificar por WhatsApp",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [950, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}"
+      },
+      "id": "respond",
+      "name": "Responder al formulario",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.2,
+      "position": [1200, 300]
+    }
+  ],
+  "connections": {
+    "Lead Webhook": { "main": [[ { "node": "Normalizar Lead", "type": "main", "index": 0 } ]] },
+    "Normalizar Lead": { "main": [[ { "node": "Guardar en Google Sheets", "type": "main", "index": 0 } ]] },
+    "Guardar en Google Sheets": { "main": [[ { "node": "Notificar por WhatsApp", "type": "main", "index": 0 } ]] },
+    "Notificar por WhatsApp": { "main": [[ { "node": "Responder al formulario", "type": "main", "index": 0 } ]] }
+  },
+  "active": true,
+  "settings": { "executionOrder": "v1" }
+}
