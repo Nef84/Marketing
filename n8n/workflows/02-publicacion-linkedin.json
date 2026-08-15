@@ -1,0 +1,45 @@
+{
+  "name": "02 - Publicacion LinkedIn",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [ { "field": "days", "value": 1 } ]
+        },
+        "triggerTimes": { "hour": 9, "minute": 0 }
+      },
+      "id": "cron",
+      "name": "Cron (diario 9:00)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\nconst path = '{{ $env.POSTS_DIRECTORY }}';\nconst files = fs.readdirSync(path).filter(f => f.endsWith('.md')).sort();\nconst today = new Date();\nconst idx = today.getDate() % Math.max(files.length, 1);\nconst content = fs.readFileSync(path + '/' + files[idx], 'utf8');\nconst firstSection = content.split('## LinkedIn')[1].split('##')[0].trim();\nreturn [{ json: { post: firstSection } }];"
+      },
+      "id": "read",
+      "name": "Leer Post del Dia",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "postText": "={{ $json.post }}",
+        "options": {}
+      },
+      "id": "linkedin",
+      "name": "Publicar en LinkedIn",
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 2,
+      "position": [700, 300]
+    }
+  ],
+  "connections": {
+    "Cron (diario 9:00)": { "main": [[ { "node": "Leer Post del Dia", "type": "main", "index": 0 } ]] },
+    "Leer Post del Dia": { "main": [[ { "node": "Publicar en LinkedIn", "type": "main", "index": 0 } ]] }
+  },
+  "active": true,
+  "settings": { "executionOrder": "v1" }
+}
