@@ -131,4 +131,39 @@ document.addEventListener('DOMContentLoaded', function () {
     error.scrollIntoView({ behavior: 'smooth' });
   }
 
+  // ROI calculators
+  function formatMoney(n) {
+    return '$' + n.toLocaleString('en-US');
+  }
+
+  var calcCartera = document.getElementById('calcCartera');
+  var calcAlumnos = document.getElementById('calcAlumnos');
+  var calcVentas = document.getElementById('calcVentas');
+
+  function actualizarCalculadoras() {
+    if (!calcCartera) return;
+
+    var cartera = parseInt(calcCartera.value, 10);
+    document.getElementById('calcCarteraVal').textContent = formatMoney(cartera);
+    // +40% recuperación
+    document.getElementById('calcCobranzaResult').textContent = '+' + formatMoney(cartera * 0.40);
+
+    var alumnos = parseInt(calcAlumnos.value, 10);
+    document.getElementById('calcAlumnosVal').textContent = alumnos.toLocaleString('en-US');
+    // 35% de retención de ~$35 USD matrícula mensual promedio por alumno
+    document.getElementById('calcEducacionResult').textContent = '+' + formatMoney(Math.round(alumnos * 0.35 * 35));
+
+    var ventas = parseInt(calcVentas.value, 10);
+    document.getElementById('calcVentasVal').textContent = formatMoney(ventas);
+    // 15% de ventas fuera de horario capturadas
+    document.getElementById('calcVentasResult').textContent = '+' + formatMoney(Math.round(ventas * 0.15));
+  }
+
+  if (calcCartera) {
+    calcCartera.addEventListener('input', actualizarCalculadoras);
+    calcAlumnos.addEventListener('input', actualizarCalculadoras);
+    calcVentas.addEventListener('input', actualizarCalculadoras);
+    actualizarCalculadoras();
+  }
+
 });

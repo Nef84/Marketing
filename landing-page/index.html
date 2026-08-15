@@ -81,6 +81,59 @@
     </div>
   </section>
 
+  <section id="calculadoras" class="calculators">
+    <div class="container">
+      <h2 class="section-title">¿Cuánto podrías ganar?</h2>
+      <p class="section-subtitle">Mueve los controles y mira el impacto en tu negocio.</p>
+
+      <div class="calc-grid">
+
+        <div class="calc-card" id="calc-cobranza">
+          <h3>360CollectPlus</h3>
+          <p class="calc-desc">Cartera vencida que recuperarías con IA</p>
+          <label>Tu cartera vencida mensual (USD)
+            <input type="range" id="calcCartera" min="10000" max="1000000" step="10000" value="100000">
+            <output id="calcCarteraVal">$100,000</output>
+          </label>
+          <div class="calc-result">
+            <span class="calc-big" id="calcCobranzaResult">+$40,000</span>
+            <span class="calc-label">adicionales por mes</span>
+          </div>
+          <a href="#contacto" class="btn">Quiero este resultado</a>
+        </div>
+
+        <div class="calc-card" id="calc-educacion">
+          <h3>EduCore AI 360</h3>
+          <p class="calc-desc">Ingresos por alumnos retenidos</p>
+          <label>Número de alumnos
+            <input type="range" id="calcAlumnos" min="100" max="10000" step="100" value="1000">
+            <output id="calcAlumnosVal">1,000</output>
+          </label>
+          <div class="calc-result">
+            <span class="calc-big" id="calcEducacionResult">+$12,250</span>
+            <span class="calc-label">de matrícula retenida al año</span>
+          </div>
+          <a href="#contacto" class="btn">Quiero este resultado</a>
+        </div>
+
+        <div class="calc-card" id="calc-ventas">
+          <h3>Stock360 AI</h3>
+          <p class="calc-desc">Ventas fuera de horario que no estás capturando</p>
+          <label>Ventas mensuales actuales (USD)
+            <input type="range" id="calcVentas" min="5000" max="500000" step="5000" value="50000">
+            <output id="calcVentasVal">$50,000</output>
+          </label>
+          <div class="calc-result">
+            <span class="calc-big" id="calcVentasResult">+$7,500</span>
+            <span class="calc-label">mensuales en ventas 24/7</span>
+          </div>
+          <a href="#contacto" class="btn">Quiero este resultado</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
   <section id="casos-exito" class="cases">
     <div class="container">
       <h2 class="section-title">Casos de Éxito</h2>

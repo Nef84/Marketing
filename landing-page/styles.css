@@ -555,3 +555,47 @@ body {
   height: 1px;
   overflow: hidden;
 }
+
+/* ROI calculators */
+.calculators { background: #1a1a2e; color: #fff; padding: 4rem 0; }
+.calculators .section-title { color: #fff; }
+.calculators .section-subtitle { color: #b8b8d0; }
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.calc-card {
+  background: #22223a;
+  border: 1px solid #2e2e50;
+  border-radius: 12px;
+  padding: 1.8rem;
+  text-align: center;
+}
+.calc-card h3 { color: #fff; margin-bottom: 0.5rem; }
+.calc-desc { color: #9a9ab8; font-size: 0.9rem; margin-bottom: 1rem; }
+.calc-card label {
+  display: block;
+  font-size: 0.8rem;
+  color: #b8b8d0;
+  margin: 1rem 0;
+  text-align: left;
+}
+.calc-card input[type="range"] { width: 100%; margin: 0.5rem 0; }
+.calc-card output {
+  display: block;
+  text-align: right;
+  font-weight: 700;
+  color: #fff;
+  font-size: 1.1rem;
+}
+.calc-result {
+  background: #1b1b30;
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.calc-big { display: block; font-size: 2rem; font-weight: 800; color: #25D366; }
+.calc-label { font-size: 0.85rem; color: #9a9ab8; }
