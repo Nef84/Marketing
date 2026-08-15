@@ -1,0 +1,144 @@
+{
+  "name": "03 - WhatsApp Auto-Responder",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp-incoming",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "wa-webhook",
+      "name": "WhatsApp Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const msg = $input.first().json;\nconst from = msg.data?.key?.remoteJid || msg.from || '';\nconst text = msg.data?.message?.conversation || msg.data?.message?.extendedTextMessage?.text || msg.text || '';\nreturn [{ json: { from, text } }];"
+      },
+      "id": "parse",
+      "name": "Parsear Mensaje",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "typeValidation": "loose" },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.conocido }}",
+              "rightValue": true,
+              "operator": { "type": "boolean", "operation": "true" }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "if-conocido",
+      "name": "¿Es conocido?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [600, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const d = $input.first().json;\nreturn [{ json: { ...d, reply: 'Hola, gracias por escribirnos. Un asesor te responderá en breve. ¡En menos de 24 horas! 📩' } }];"
+      },
+      "id": "cuarentena",
+      "name": "Reply Cuarentena",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [850, 500]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": [
+          { "name": "Authorization", "value": "Bearer {{ $env.GROQ_API_KEY }}" }
+        ],
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            { "name": "model", "value": "llama-3.1-8b-instant" },
+            { "name": "temperature", "value": 0.7 },
+            { "name": "messages", "value": "=[{role:'system',content:'Eres Aria, vendedora IA de 360 IA Software Solutions. Vende RESULTADOS: 360CollectPlus recupera +40% cartera; EduCore AI 360 retiene +35% alumnos; Stock360 AI genera 3x ventas 24/7. Responde breve (max 150 palabras), en español de LatAm, y si el cliente muestra interés pide agenda una demo.'},{role:'user',content: JSON.stringify($input.first().json)}]" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "groq",
+      "name": "Respuesta IA (Groq)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [850, 100]
+    },
+    {
+      "parameters": {
+        "jsCode": "const res = $input.first().json;\nconst reply = res.choices?.[0]?.message?.content || 'Lo siento, vuelve a intentarlo';\nreturn [{ json: { ...$input.first().json, reply } }];"
+      },
+      "id": "extract",
+      "name": "Extraer Respuesta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1100, 100]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.EVOLUTION_API_URL }}/message/sendText/{{ $env.EVOLUTION_INSTANCE }}",
+        "sendHeaders": true,
+        "headerParameters": [
+          { "name": "apikey", "value": "={{ $env.EVOLUTION_API_KEY }}" }
+        ],
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            { "name": "number", "value": "={{ $json.from }}" },
+            { "name": "text", "value": "={{ $json.reply }}" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "send",
+      "name": "Enviar por Evolution",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1350, 100]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { received: true } }}"
+      },
+      "id": "respond",
+      "name": "Responder Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.2,
+      "position": [1600, 300]
+    }
+  ],
+  "connections": {
+    "WhatsApp Webhook": { "main": [[ { "node": "Parsear Mensaje", "type": "main", "index": 0 } ]] },
+    "Parsear Mensaje": { "main": [[ { "node": "¿Es conocido?", "type": "main", "index": 0 } ]] },
+    "¿Es conocido?": {
+      "main": [
+        [ { "node": "Respuesta IA (Groq)", "type": "main", "index": 0 } ],
+        [ { "node": "Reply Cuarentena", "type": "main", "index": 0 } ]
+      ]
+    },
+    "Respuesta IA (Groq)": { "main": [[ { "node": "Extraer Respuesta", "type": "main", "index": 0 } ]] },
+    "Extraer Respuesta": { "main": [[ { "node": "Enviar por Evolution", "type": "main", "index": 0 } ]] },
+    "Reply Cuarentena": { "main": [[ { "node": "Enviar por Evolution", "type": "main", "index": 0 } ]] },
+    "Enviar por Evolution": { "main": [[ { "node": "Responder Webhook", "type": "main", "index": 0 } ]] }
+  },
+  "active": true,
+  "settings": { "executionOrder": "v1" }
+}
