@@ -1,11 +1,14 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-  // Inject real WhatsApp number from SITE_CONFIG into floating widget
+  // Compute WhatsApp URL once from SITE_CONFIG; fall back to a placeholder so the
+  // thank-you / error blocks never ReferenceError if config.js fails to load.
+  var waUrl = (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.whatsappNumber)
+    ? 'https://wa.me/' + SITE_CONFIG.whatsappNumber + '?text=' + encodeURIComponent(SITE_CONFIG.whatsappMessage)
+    : 'https://wa.me/5210000000000?text=' + encodeURIComponent('Hola 360 IA! Me interesa conocer mas sobre sus soluciones.');
+
   if (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.whatsappNumber) {
     var wa = document.getElementById('whatsappFloat');
-    if (wa) {
-      wa.setAttribute('href', 'https://wa.me/' + SITE_CONFIG.whatsappNumber + '?text=' + encodeURIComponent(SITE_CONFIG.whatsappMessage));
-    }
+    if (wa) { wa.setAttribute('href', waUrl); }
   }
 
   // Smooth scrolling for navigation links
@@ -104,7 +107,7 @@ document.addEventListener('DOMContentLoaded', function () {
     gracias.innerHTML = '<h3>¡Gracias, ' + formData.nombre + '!</h3>' +
       '<p>Recibimos tu interés en <strong>' + formData.producto + '</strong>.</p>' +
       '<p>Un especialista te contactará en menos de <strong>24 horas</strong>.</p>' +
-      '<a href="https://wa.me/' + SITE_CONFIG.whatsappNumber + '?text=' + encodeURIComponent(SITE_CONFIG.whatsappMessage) + '" class="btn btn-primary">¿Hablamos ya? Escríbenos por WhatsApp</a>';
+      '<a href="' + waUrl + '" class="btn btn-primary">¿Hablamos ya? Escríbenos por WhatsApp</a>';
     wrapper.appendChild(gracias);
     gracias.focus();
     gracias.scrollIntoView({ behavior: 'smooth' });
@@ -122,7 +125,7 @@ document.addEventListener('DOMContentLoaded', function () {
     error.innerHTML = '<h3>No pudimos enviar tu mensaje</h3>' +
       '<p>Por favor contáctanos directamente por una de estas opciones:</p>' +
       '<p><a href="' + mailtoHref + '" class="btn">Enviar por tu correo</a></p>' +
-      '<p><a href="https://wa.me/' + SITE_CONFIG.whatsappNumber + '?text=' + encodeURIComponent(SITE_CONFIG.whatsappMessage) + '" class="btn btn-primary">Escribir por WhatsApp</a></p>';
+      '<p><a href="' + waUrl + '" class="btn btn-primary">Escribir por WhatsApp</a></p>';
     wrapper.appendChild(error);
     error.focus();
     error.scrollIntoView({ behavior: 'smooth' });
