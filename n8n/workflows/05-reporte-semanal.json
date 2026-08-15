@@ -1,0 +1,83 @@
+{
+  "name": "05 - Reporte Semanal",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": { "interval": [ { "field": "weeks", "value": 1 } ] },
+        "triggerTimes": { "hour": 17, "minute": 0, "weekday": 5 }
+      },
+      "id": "cron",
+      "name": "Cron (viernes 17:00)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "sheetId": "={{ $env.GOOGLE_SHEETS_ID }}",
+        "sheetName": "Leads",
+        "operation": "read",
+        "options": {}
+      },
+      "id": "leads",
+      "name": "Leer Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "sheetId": "={{ $env.GOOGLE_SHEETS_ID }}",
+        "sheetName": "Prospeccion",
+        "operation": "read",
+        "options": {}
+      },
+      "id": "prosp",
+      "name": "Leer Prospeccion",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const leads = $('Leer Leads').all();\nconst prosp = $('Leer Prospeccion').all();\nconst weekAgo = Date.now() - 7*24*60*60*1000;\nconst leadsSemana = leads.filter(r => new Date(r.json.fecha_captura) > weekAgo).length;\nconst enviados = prosp.filter(r => r.json.primer_email_enviado && new Date(r.json.primer_email_enviado) > weekAgo).length;\nconst demos = leads.filter(r => r.json.estado === 'Demo').length;\nconst text = '📊 RESUMEN SEMANAL\\nLeads nuevos: ' + leadsSemana + '\\nEmails outbound: ' + enviado + '\\nLeads en demo (total): ' + demos + '\\n\\nRevisa el dashboard completo en Google Sheets.';\nreturn [{ json: { text } }];"
+      },
+      "id": "sum",
+      "name": "Resumir Semana",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [950, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.EVOLUTION_API_URL }}/message/sendText/{{ $env.EVOLUTION_INSTANCE }}",
+        "sendHeaders": true,
+        "headerParameters": [
+          { "name": "apikey", "value": "={{ $env.EVOLUTION_API_KEY }}" }
+        ],
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            { "name": "number", "value": "={{ $env.NOTIFY_WHATSAPP }}" },
+            { "name": "text", "value": "={{ $json.text }}" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "notify",
+      "name": "Enviar Reporte WhatsApp",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1200, 300]
+    }
+  ],
+  "connections": {
+    "Cron (viernes 17:00)": { "main": [[ { "node": "Leer Leads", "type": "main", "index": 0 } ]] },
+    "Leer Leads": { "main": [[ { "node": "Leer Prospeccion", "type": "main", "index": 0 } ]] },
+    "Leer Prospeccion": { "main": [[ { "node": "Resumir Semana", "type": "main", "index": 0 } ]] },
+    "Resumir Semana": { "main": [[ { "node": "Enviar Reporte WhatsApp", "type": "main", "index": 0 } ]] }
+  },
+  "active": true,
+  "settings": { "executionOrder": "v1" }
+}

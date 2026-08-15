@@ -1,0 +1,85 @@
+{
+  "name": "04 - Prospeccion Outbound",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": { "interval": [ { "field": "days", "value": 1 } ] },
+        "triggerTimes": { "hour": 10, "minute": 0 }
+      },
+      "id": "cron",
+      "name": "Cron (diario 10:00)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "sheetId": "={{ $env.GOOGLE_SHEETS_ID }}",
+        "sheetName": "Prospeccion",
+        "operation": "read",
+        "options": {}
+      },
+      "id": "read",
+      "name": "Leer Prospeccion",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all();\nconst pendientes = rows.filter(r => (r.json.estado === 'Prospeccion' || !r.json.estado) && !r.json.primer_email_enviado).slice(0, 10);\nreturn pendientes;"
+      },
+      "id": "filter",
+      "name": "Filtrar Pendientes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all();\nconst env = require('process').env;\nconst out = rows.map(r => {\n  const nombre = r.json.contacto_nombre || 'equipo';\n  const empresa = r.json.empresa || 'tu empresa';\n  return { json: {\n    ...r.json,\n    to: r.json.contacto_email,\n    subject: 'Demo IA para ' + empresa,\n    body: 'Hola ' + nombre + ',\\n\\nSoy de 360 IA Software Solutions. Vi que ' + empresa + ' está en ' + (r.json.industria || 'tu industria') + ' y desarrollamos ' + (r.json.producto_interes || 'soluciones de IA') + ' que generan resultados concretos.\\n\\n¿Tienes 15 minutos esta semana para una demo?\\n\\nSaludos, equipo 360 IA' } };\n});\nreturn out;"
+      },
+      "id": "build",
+      "name": "Construir Emails",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [950, 300]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.EMAIL_FROM }}",
+        "toEmail": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "text": "={{ $json.body }}",
+        "options": {}
+      },
+      "id": "send",
+      "name": "Enviar Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2,
+      "position": [1200, 300]
+    },
+    {
+      "parameters": {
+        "sheetId": "={{ $env.GOOGLE_SHEETS_ID }}",
+        "sheetName": "Prospeccion",
+        "operation": "update",
+        "options": {}
+      },
+      "id": "update",
+      "name": "Marcar Enviado",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [1450, 300]
+    }
+  ],
+  "connections": {
+    "Cron (diario 10:00)": { "main": [[ { "node": "Leer Prospeccion", "type": "main", "index": 0 } ]] },
+    "Leer Prospeccion": { "main": [[ { "node": "Filtrar Pendientes", "type": "main", "index": 0 } ]] },
+    "Filtrar Pendientes": { "main": [[ { "node": "Construir Emails", "type": "main", "index": 0 } ]] },
+    "Construir Emails": { "main": [[ { "node": "Enviar Email", "type": "main", "index": 0 } ]] },
+    "Enviar Email": { "main": [[ { "node": "Marcar Enviado", "type": "main", "index": 0 } ]] }
+  },
+  "active": true,
+  "settings": { "executionOrder": "v1" }
+}
