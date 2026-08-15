@@ -22,16 +22,16 @@ Genera el contenido y GUÁRDALO en `C:\Proyectos\Marketing\contenido\posts\<prod
 ```markdown
 # Contenido Social - <Producto> - Semana <X>
 
-## LinkedIn (día de publicación)
+## LinkedIn (lunes)
 [Post completo con emojis moderados, hashtags al final, 150-250 palabras. Terminar con CTA de demo]
 
-## Instagram (día)
+## Instagram (martes)
 [Captión corto con emojis + 8-10 hashtags]
 
-## TikTok (día)
+## TikTok (miércoles)
 [Idea de video de 30-60 segundos + guion de narración]
 
-## Facebook (día)
+## Facebook (jueves)
 [Post medio + imagen sugerida]
 ```
 
@@ -39,7 +39,7 @@ Genera el contenido y GUÁRDALO en `C:\Proyectos\Marketing\contenido\posts\<prod
 
 1. Pregunta al usuario: ¿qué producto? ¿qué semana?
 2. Lee la estrategia en `C:\Proyectos\Marketing\docs\PLAN-MARKETING-COMPLETO.md` para alinear tono y mensajes.
-3. Lee el calendario en `C:\Proyectos\Marketing\contenido\calendario-semanal.md`.
+3. Lee el calendario en `C:\Proyectos\Marketing\contenido\calendario-semanal.md` **y alinea los 4 posts con los temas y los días reales de la semana**.
 4. Genera los 4 posts.
 5. Guárdalos en el archivo correspondiente.
 6. Responde al usuario con un resumen de 3 líneas del contenido generado.
