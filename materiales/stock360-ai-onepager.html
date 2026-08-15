@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock360 AI - Tu vendedor que nunca duerme</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f5f5;
+    color: #333;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: #fff;
+    overflow: hidden;
+  }
+
+  @media screen {
+    .page { box-shadow: 0 4px 24px rgba(0,0,0,0.12); margin: 20px auto; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .page { box-shadow: none; margin: 0; width: 100%; min-height: auto; }
+  }
+
+  /* ── Header ── */
+  .header {
+    background: #1a1a2e;
+    padding: 36px 44px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(233, 69, 96, 0.15);
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: rgba(233, 69, 96, 0.2);
+    color: #e94560;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+
+  .header h1 {
+    font-size: 32px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+
+  .header h1 span { color: #e94560; }
+
+  .header-tagline {
+    font-size: 16px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.7);
+    margin-top: 4px;
+  }
+
+  /* ── Sections ── */
+  .section { padding: 28px 44px; }
+  .section + .section { padding-top: 0; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #e94560;
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #1a1a2e;
+    margin-bottom: 6px;
+  }
+
+  .section-text {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  /* ── Problem ── */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .problem-card {
+    background: #fef2f2;
+    border-left: 3px solid #e94560;
+    padding: 14px 16px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .problem-card-icon {
+    font-size: 20px;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .problem-card h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 3px;
+  }
+
+  .problem-card p {
+    font-size: 11.5px;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  /* ── Solution ── */
+  .solution-box {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-top: 14px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .solution-avatar {
+    flex-shrink: 0;
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e94560, #c23152);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: #fff;
+    font-weight: 800;
+    box-shadow: 0 4px 16px rgba(233,69,96,0.4);
+  }
+
+  .solution-content h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .solution-content h3 span { color: #e94560; }
+
+  .solution-content p {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+  }
+
+  /* ── Features Grid ── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .feature-card {
+    background: #f8f9fc;
+    border: 1px solid #e8eaf0;
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+
+  .feature-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    margin-bottom: 10px;
+  }
+
+  .feature-icon-1 { background: #e94560; color: #fff; }
+  .feature-icon-2 { background: #25d366; color: #fff; }
+  .feature-icon-3 { background: #1a1a2e; color: #fff; }
+  .feature-icon-4 { background: #0f3460; color: #fff; }
+
+  .feature-card h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 3px;
+  }
+
+  .feature-card p {
+    font-size: 11.5px;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  /* ── Results ── */
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-top: 14px;
+  }
+
+  .result-card {
+    text-align: center;
+    padding: 20px 14px;
+    border-radius: 10px;
+    background: #f8f9fc;
+    border: 1px solid #e8eaf0;
+  }
+
+  .result-value {
+    font-size: 30px;
+    font-weight: 900;
+    color: #e94560;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .result-card:nth-child(1) .result-value { color: #e94560; }
+  .result-card:nth-child(2) .result-value { color: #0f3460; }
+  .result-card:nth-child(3) .result-value { color: #25d366; }
+
+  .result-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #444;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    padding: 28px 44px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(233, 69, 96, 0.12);
+  }
+
+  .cta-section h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .cta-section p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 18px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: #e94560;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 36px;
+    border-radius: 8px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 16px rgba(233,69,96,0.4);
+  }
+
+  .cta-sub {
+    margin-top: 10px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+  }
+
+  /* ── Footer ── */
+  .footer {
+    padding: 14px 44px;
+    text-align: center;
+    font-size: 10px;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-badge">Plataforma de Ventas con IA</div>
+    <h1>Stock360 <span>AI</span></h1>
+    <p class="header-tagline">Tu vendedor que nunca duerme</p>
+  </div>
+
+  <!-- Problem -->
+  <div class="section">
+    <p class="section-label">El Problema</p>
+    <p class="section-title">Tus clientes compran cuando tu tienda está cerrada</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <span class="problem-card-icon">🕐</span>
+        <h4>Ventas perdidas nocturnas</h4>
+        <p>Tu tienda cierra a las 8pm, pero tus clientes quieren comprar a las 11pm. Cada hora sin respuesta es dinero que pierdes.</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-card-icon">🐌</span>
+        <h4>Respuesta lenta</h4>
+        <p>Tardas horas en responder mensajes de WhatsApp. El cliente ya compró con la competencia antes de que le contestes.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Solution -->
+  <div class="section">
+    <p class="section-label">La Solución</p>
+    <div class="solution-box">
+      <div class="solution-avatar">A</div>
+      <div class="solution-content">
+        <h3>Conoce a <span>Aria</span>, tu agente de IA</h3>
+        <p>Un asistente inteligente que responde, recomienda productos y cierra ventas 24/7 por WhatsApp y tu tienda web. Aria nunca se enferma, nunca se distrae y nunca deja de vender.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="section">
+    <p class="section-label">Funcionalidades</p>
+    <p class="section-title">Todo lo que necesitas para vender más</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon feature-icon-1">🤖</div>
+        <h4>Agente IA "Aria"</h4>
+        <p>Vende 24/7 sin intervención humana. Conversa naturalmente con cada cliente y cierra la venta.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon feature-icon-2">💬</div>
+        <h4>Integración WhatsApp</h4>
+        <p>Conecta con tus clientes donde ya están. Respuestas instantáneas en el canal que prefieren.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon feature-icon-3">📊</div>
+        <h4>Analytics en tiempo real</h4>
+        <p>Dashboard con ventas por día, productos más vendidos y métricas de conversión al instante.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon feature-icon-4">📦</div>
+        <h4>Inventario Inteligente</h4>
+        <p>Gestión automática de stock. Aria conoce disponibilidad y evita vender productos agotados.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div class="section">
+    <p class="section-label">Resultados</p>
+    <p class="section-title">Lo que logran nuestros clientes</p>
+    <div class="results-grid">
+      <div class="result-card">
+        <div class="result-value">↑ 3x</div>
+        <div class="result-label">Más ventas sin contratar</div>
+      </div>
+      <div class="result-card">
+        <div class="result-value">↓ 70%</div>
+        <div class="result-label">Menos tiempo de respuesta</div>
+      </div>
+      <div class="result-card">
+        <div class="result-value">↑ 45%</div>
+        <div class="result-label">Mayor tasa de conversión</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h2>Activa a Aria en tu negocio hoy</h2>
+    <p>Sin tarjeta de crédito · Configuración en 24 horas · Soporte dedicado</p>
+    <a href="#" class="cta-btn">Demo gratuita</a>
+    <p class="cta-sub">Agenda una demostración personalizada con nuestro equipo</p>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    Stock360 AI &mdash; Plataforma de Ventas Automatizadas con Inteligencia Artificial
+  </div>
+
+</div>
+</body>
+</html>
